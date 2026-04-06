@@ -23,4 +23,4 @@ COPY --chown=node:node --from=builder /app/dist ./dist
 COPY --chown=node:node --from=production-deps /app/node_modules ./node_modules
 COPY --chown=node:node --from=builder /app/package.json ./package.json
 EXPOSE 3001
-CMD ["node", "dist/main.js"]
+CMD ["sh", "-c", "npm run migration:run:prod && node dist/main.js"]
