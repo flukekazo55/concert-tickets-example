@@ -107,6 +107,23 @@ High-level request flow:
 4. Backend returns normalized response to frontend.
 5. Frontend updates UI state and displays success/error feedback.
 
+### API Summary
+
+Admin endpoints:
+
+- `GET /admin/overview`
+- `GET /admin/history`
+- `GET /admin/reservation-history`
+- `POST /admin/concerts`
+- `DELETE /admin/concerts/:concertId`
+
+User endpoints:
+
+- `GET /users/:userId/concerts`
+- `POST /users/:userId/concerts/:concertId/reserve`
+- `DELETE /users/:userId/concerts/:concertId/reserve`
+- `GET /users/:userId/reservation-history`
+
 ## Libraries and Packages Used
 
 Backend:
