@@ -8,8 +8,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM base AS builder
-ARG API_BASE_URL=http://backend:3001
-ENV API_BASE_URL=$API_BASE_URL
+ARG NEXT_PUBLIC_API_BASE_URL=http://backend:3001
+ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
